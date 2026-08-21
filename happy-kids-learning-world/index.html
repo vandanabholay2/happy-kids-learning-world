@@ -3,29 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Happy Kids Learning World by VD Studio - a cute colorful game for learning colors, letters, words, numbers, math, memory and animals." />
+    <meta name="description" content="Happy Kids Learning World - a cute colorful game for learning colors, letters, words, numbers, math, memory and animals." />
     <meta name="theme-color" content="#ff8fb7" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <title>Happy Kids Learning World</title>
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body data-screen="home" data-theme="rainbow">
+  <body data-screen="splash" data-theme="rainbow">
     <div class="world-bg" aria-hidden="true">
       <div class="rainbow"></div>
       <div class="sun"></div>
       <div class="cloud c1"></div>
       <div class="cloud c2"></div>
       <div class="cloud c3"></div>
+      <div class="cloud c4"></div>
       <span class="deco-star s1">⭐</span>
       <span class="deco-star s2">✨</span>
+      <span class="deco-star s3">⭐</span>
+      <span class="deco-star s4">✨</span>
       <span class="float-balloon b-red"></span>
       <span class="float-balloon b-blue"></span>
       <span class="float-balloon b-yellow"></span>
+      <span class="float-balloon b-pink"></span>
       <div class="hills"></div>
     </div>
 
-    <a class="skip-link" href="#app-main">Skip to games</a>
+    <a class="skip-link" href="#btn-play">Skip to Play</a>
 
     <div id="app" class="app">
       <header class="topbar">
@@ -33,12 +37,13 @@
           <button id="btn-home" class="icon-btn" type="button" hidden aria-label="Home">🏠</button>
           <button id="btn-back" class="icon-btn" type="button" hidden aria-label="Back">🔙</button>
         </div>
-        <p class="star-chip" aria-live="polite">⭐ <span id="star-count">0</span></p>
+        <p class="star-chip" id="star-chip" aria-live="polite">⭐ <span id="star-count">0</span></p>
         <div class="topbar-right">
           <button id="btn-sound" class="icon-btn icon-btn--sound" type="button" aria-pressed="true" aria-label="Sound on">
             <span class="sound-icon" aria-hidden="true">🔊</span>
             <span class="sound-label">Sound ON</span>
           </button>
+          <button id="btn-parent" class="icon-btn" type="button" hidden aria-label="Parent Area">⚙️</button>
           <button id="btn-exit" class="icon-btn icon-btn--exit" type="button" hidden aria-label="Exit game">⏹️ Exit</button>
         </div>
       </header>
@@ -54,17 +59,47 @@
           <div class="mascot-blush blush-right"></div>
           <div class="mascot-nose"></div>
           <div class="mascot-mouth"></div>
+          <div class="mascot-paw paw-left"></div>
+          <div class="mascot-paw paw-right"></div>
         </div>
         <div class="mascot-body"></div>
         <p class="mascot-sparkle">✨</p>
       </aside>
 
       <main id="app-main">
-        <section id="screen-home" class="screen" aria-labelledby="home-title">
-          <p class="kicker">Rainbow play</p>
-          <h1 id="home-title" class="home-title">Happy Kids<br />Learning World</h1>
-          <p class="subtitle">Learn - Play - Smile!</p>
-          <p id="mascot-line" class="speech">Hi! Let's learn something fun!</p>
+        <section id="screen-splash" class="screen screen-splash" aria-labelledby="splash-title">
+          <p class="splash-rainbow" aria-hidden="true">🌈</p>
+          <h1 id="splash-title" class="splash-title">
+            <span class="splash-title-top">HAPPY KIDS</span>
+            <span class="splash-title-bottom">LEARNING WORLD</span>
+          </h1>
+          <div class="splash-mascot" aria-hidden="true">
+            <div class="mascot mascot--hero" data-mood="idle" data-kind="bear">
+              <div class="mascot-hat"></div>
+              <div class="mascot-ear ear-left"></div>
+              <div class="mascot-ear ear-right"></div>
+              <div class="mascot-head">
+                <div class="mascot-eye eye-left"><span></span></div>
+                <div class="mascot-eye eye-right"><span></span></div>
+                <div class="mascot-blush blush-left"></div>
+                <div class="mascot-blush blush-right"></div>
+                <div class="mascot-nose"></div>
+                <div class="mascot-mouth"></div>
+                <div class="mascot-paw paw-left"></div>
+                <div class="mascot-paw paw-right"></div>
+              </div>
+              <div class="mascot-body"></div>
+              <p class="mascot-sparkle is-on">✨</p>
+            </div>
+          </div>
+          <p class="splash-tagline">Play &bull; Learn &bull; Grow</p>
+          <button id="btn-play" class="play-btn" type="button">🎮 PLAY</button>
+        </section>
+
+        <section id="screen-home" class="screen" hidden aria-labelledby="home-title">
+          <h1 id="home-title" class="home-title">🌈 HAPPY KIDS 🌈</h1>
+          <p class="subtitle">Hi little learner! 🐻</p>
+          <p id="mascot-line" class="speech">Choose a fun world to play!</p>
 
           <button id="daily-btn" class="daily-btn" type="button" hidden>🎁 Today's Surprise!</button>
 
@@ -77,13 +112,9 @@
             <button class="game-card" type="button" data-go="memory"><span class="game-emoji">🧠</span><span class="game-name">Memory Fun</span><span class="game-tag">Match &amp; Remember</span></button>
             <button class="game-card" type="button" data-go="animals"><span class="game-emoji">🐶</span><span class="game-name">Animal Fun</span><span class="game-tag">Animals &amp; Sounds</span></button>
             <button class="game-card" type="button" data-go="rewards"><span class="game-emoji">🏆</span><span class="game-name">Rewards</span><span class="game-tag">My Stars &amp; Badges</span></button>
+            <button class="game-card" type="button" data-go="themes"><span class="game-emoji">🌈</span><span class="game-name">Worlds</span><span class="game-tag">Cute Places</span></button>
           </nav>
-
-          <nav class="hub-row" aria-label="World and progress">
-            <button class="hub-chip" type="button" data-go="world">🗺️ Learning World</button>
-            <button class="hub-chip" type="button" data-go="progress">📊 My Progress</button>
-            <button class="hub-chip" type="button" data-go="themes">🎨 Themes</button>
-          </nav>
+          <button id="home-parent-link" class="parent-link" type="button">⚙️ Parent Area</button>
         </section>
 
         <section id="screen-world" class="screen" hidden aria-labelledby="world-title">
@@ -132,8 +163,8 @@
         </section>
 
         <section id="screen-math" class="screen screen-game" hidden aria-labelledby="math-title">
-          <h2 id="math-title" class="game-heading">Little Math</h2>
-          <p id="math-level-label" class="soft-label">Let's add!</p>
+          <h2 id="math-title" class="game-heading">Math Adventure</h2>
+          <p id="math-level-label" class="soft-label">Math Adventure</p>
           <div id="math-stage" class="lesson-card"></div>
         </section>
 
@@ -145,6 +176,7 @@
 
         <section id="screen-animals" class="screen screen-game" hidden aria-labelledby="animals-title">
           <h2 id="animals-title" class="game-heading">Animal Fun</h2>
+          <p class="soft-label">Real animal sounds</p>
           <div id="animals-stage" class="lesson-card"></div>
         </section>
 
@@ -165,8 +197,98 @@
 
         <section id="screen-themes" class="screen" hidden aria-labelledby="themes-title">
           <h2 id="themes-title" class="game-heading">Themes</h2>
-          <p class="soft-label">Unlock cute worlds with stars!</p>
+          <p class="soft-label">Pick a cute world!</p>
           <div id="theme-grid" class="rewards-grid"></div>
+        </section>
+
+        <section id="screen-parent-gate" class="screen" hidden aria-labelledby="gate-title">
+          <h2 id="gate-title" class="game-heading">Parent Area</h2>
+          <p class="soft-label">Parents, please solve this question to continue.</p>
+          <div class="lesson-card parent-card">
+            <p id="gate-question" class="phrase">7 + 8 = ?</p>
+            <label class="sr-only" for="gate-answer">Answer</label>
+            <input id="gate-answer" class="gate-input" type="number" inputmode="numeric" autocomplete="off" enterkeyhint="done" aria-describedby="gate-feedback" />
+            <p id="gate-feedback" class="soft-label" aria-live="polite"></p>
+            <div class="choice-row">
+              <button id="gate-submit" class="choice-btn choice-btn--go" type="button">Answer</button>
+              <button id="gate-cancel" class="choice-btn" type="button">Back</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="screen-parent" class="screen" hidden aria-labelledby="parent-title">
+          <h2 id="parent-title" class="game-heading">Parent Area</h2>
+          <p class="soft-label">Grown-ups can review learning and Premium here.</p>
+          <div class="parent-grid">
+            <article class="parent-stat"><p class="hud-label">Stars</p><p id="parent-stars" class="hud-value">0</p></article>
+            <article class="parent-stat"><p class="hud-label">Badges</p><p id="parent-badges" class="hud-value">0</p></article>
+            <article class="parent-stat"><p class="hud-label">Games Played</p><p id="parent-games" class="hud-value">0</p></article>
+            <article class="parent-stat"><p class="hud-label">Correct Answers</p><p id="parent-correct" class="hud-value">0</p></article>
+          </div>
+          <div class="lesson-card parent-card">
+            <h3 class="subhead">Learning Progress</h3>
+            <div id="parent-skill-bars" class="progress-list"></div>
+          </div>
+          <div class="lesson-card parent-card">
+            <h3 class="subhead">Happy Kids Premium</h3>
+            <p id="parent-premium-status" class="premium-status">Status: FREE</p>
+            <p id="parent-billing-note" class="soft-label" hidden>Premium buying needs mobile data or Wi-Fi. Free games still work.</p>
+            <div class="choice-row">
+              <button id="btn-learn-premium" class="choice-btn choice-btn--go" type="button">Happy Kids Premium</button>
+              <button id="btn-restore" class="choice-btn" type="button">Restore Purchases</button>
+            </div>
+            <p id="parent-premium-ok" class="soft-label" hidden>Premium Unlocked</p>
+          </div>
+          <div class="lesson-card parent-card">
+            <h3 class="subhead">Settings</h3>
+            <p class="soft-label">Sound is in the top corner so children can turn it on or off while they play.</p>
+            <div class="choice-row">
+              <button id="parent-themes" class="choice-btn" type="button">Themes</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="screen-premium" class="screen" hidden aria-labelledby="premium-title">
+          <p class="splash-rainbow" aria-hidden="true">🌟</p>
+          <h2 id="premium-title" class="home-title">HAPPY KIDS PREMIUM</h2>
+          <p class="subtitle">More Learning Adventures!</p>
+          <p class="speech">Let's explore even more!</p>
+          <ul class="benefit-list">
+            <li>100+ Word Maker activities</li>
+            <li>Numbers 1-100</li>
+            <li>Advanced Math</li>
+            <li>Real animal sounds</li>
+            <li>Advanced Memory Games</li>
+            <li>More Color Activities</li>
+            <li>New Learning Worlds</li>
+            <li>More Badges</li>
+            <li>More Rewards</li>
+            <li>Detailed Learning Progress</li>
+          </ul>
+          <p id="premium-play-price" class="premium-status"></p>
+          <p id="premium-price-note" class="soft-label">Price comes from Google Play. This uses a little internet.</p>
+          <div class="choice-row">
+            <button id="btn-play-purchase" class="choice-btn choice-btn--go" type="button">Unlock Premium</button>
+            <button id="btn-premium-restore" class="choice-btn" type="button">Restore Purchases</button>
+          </div>
+        </section>
+
+        <section id="screen-locked" class="screen" hidden aria-labelledby="locked-title">
+          <div class="lesson-card lock-card">
+            <p class="animal-hero" aria-hidden="true">🔒</p>
+            <h2 id="locked-title" class="game-heading">Premium Adventure</h2>
+            <p id="locked-body" class="phrase">This activity is included with Happy Kids Premium.</p>
+            <button id="locked-back" class="choice-btn" type="button">Back</button>
+          </div>
+        </section>
+
+        <section id="screen-premium-unlocked" class="screen" hidden aria-labelledby="unlocked-title">
+          <div class="lesson-card">
+            <p class="animal-hero" aria-hidden="true">🐻</p>
+            <h2 id="unlocked-title" class="game-heading">🎉 Premium Unlocked!</h2>
+            <p class="phrase">More adventures are ready!</p>
+            <button id="unlocked-play" class="choice-btn choice-btn--go" type="button">Let's Play</button>
+          </div>
         </section>
 
         <section id="screen-complete" class="screen" hidden aria-labelledby="complete-title">
@@ -204,8 +326,21 @@
       </div>
     </div>
 
+    <div id="coming-soon-modal" class="modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="coming-soon-title">
+        <p class="modal-emoji">🌟</p>
+        <h2 id="coming-soon-title">Coming Soon! 🌟</h2>
+        <p>This world is still being packed with fun. Try another game for now!</p>
+        <button id="coming-soon-ok" class="choice-btn choice-btn--go" type="button">OK</button>
+      </div>
+    </div>
+
     <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
     <p id="status-live" class="sr-only" aria-live="assertive"></p>
+    <script src="math-engine.js"></script>
+    <script src="word-data.js"></script>
+    <script src="premium-config.js"></script>
+    <script src="billing.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

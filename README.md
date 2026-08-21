@@ -2,7 +2,7 @@
 
 **A VD Studio game**
 
-Cute, colorful educational games for young children — colors, letters, words, numbers, math, memory, and animals.
+Cute, colorful educational games for young children - colors, letters, words, numbers, math, memory, and animals.
 
 ## Play
 
@@ -13,3 +13,4 @@ Cute, colorful educational games for young children — colors, letters, words, 
 Made by **VD Studio**.
 
 To sell this on Google Play, see `PLAY_STORE.md`.
+Premium is an optional one-time Google Play product (`happy_kids_premium`). It is not created until you add it in Play Console.

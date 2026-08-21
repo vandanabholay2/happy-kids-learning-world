@@ -986,7 +986,7 @@
       clearNode(els.abcStage);
       els.abcStage.appendChild(el("p", { class: "big-letter", text: item.L }));
       els.abcStage.appendChild(el("p", { class: "example-emoji", text: item.emoji }));
-      els.abcStage.appendChild(el("p", { class: "phrase", text: item.L + "  ·  " + item.word }));
+      els.abcStage.appendChild(el("p", { class: "phrase", text: item.L + " is for " + item.word }));
       els.abcStage.appendChild(el("button", {
         class: "speak-btn",
         type: "button",
