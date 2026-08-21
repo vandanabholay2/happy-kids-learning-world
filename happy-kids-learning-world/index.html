@@ -4,7 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="Happy Kids Learning World by VD Studio - a cute colorful game for learning colors, letters, words, numbers, math, memory and animals." />
-    <title>Happy Kids Learning World · VD Studio</title>
+    <meta name="theme-color" content="#ff8fb7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Happy Kids Learning World</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body data-screen="home" data-theme="rainbow">
@@ -27,8 +30,8 @@
     <div id="app" class="app">
       <header class="topbar">
         <div class="topbar-left">
-          <button id="btn-home" class="icon-btn" type="button" hidden="hidden" aria-label="Home">🏠</button>
-          <button id="btn-back" class="icon-btn" type="button" hidden="hidden" aria-label="Back">🔙</button>
+          <button id="btn-home" class="icon-btn" type="button" hidden aria-label="Home">🏠</button>
+          <button id="btn-back" class="icon-btn" type="button" hidden aria-label="Back">🔙</button>
         </div>
         <p class="star-chip" aria-live="polite">⭐ <span id="star-count">0</span></p>
         <div class="topbar-right">
@@ -36,7 +39,7 @@
             <span class="sound-icon" aria-hidden="true">🔊</span>
             <span class="sound-label">Sound ON</span>
           </button>
-          <button id="btn-exit" class="icon-btn icon-btn--exit" type="button" hidden="hidden" aria-label="Exit game">⏹️ Exit</button>
+          <button id="btn-exit" class="icon-btn icon-btn--exit" type="button" hidden aria-label="Exit game">⏹️ Exit</button>
         </div>
       </header>
 
@@ -58,13 +61,12 @@
 
       <main id="app-main">
         <section id="screen-home" class="screen" aria-labelledby="home-title">
-          <p class="kicker">VD Studio</p>
+          <p class="kicker">Rainbow play</p>
           <h1 id="home-title" class="home-title">Happy Kids<br />Learning World</h1>
-          <p class="subtitle">Learn • Play • Smile!</p>
-          <p class="studio-credit">Made with 💛 by VD Studio</p>
+          <p class="subtitle">Learn - Play - Smile!</p>
           <p id="mascot-line" class="speech">Hi! Let's learn something fun!</p>
 
-          <button id="daily-btn" class="daily-btn" type="button" hidden="hidden">🎁 Today's Surprise!</button>
+          <button id="daily-btn" class="daily-btn" type="button" hidden>🎁 Today's Surprise!</button>
 
           <nav class="game-grid" aria-label="Learning games">
             <button class="game-card" type="button" data-go="balloon"><span class="game-emoji">🎈</span><span class="game-name">Balloon Pop</span><span class="game-tag">Learn Colors</span></button>
@@ -84,7 +86,7 @@
           </nav>
         </section>
 
-        <section id="screen-world" class="screen" hidden="hidden" aria-labelledby="world-title">
+        <section id="screen-world" class="screen" hidden aria-labelledby="world-title">
           <h2 id="world-title" class="game-heading">Learning World</h2>
           <p class="soft-label">Tap a land to play!</p>
           <div class="world-map">
@@ -98,7 +100,7 @@
           </div>
         </section>
 
-        <section id="screen-balloon" class="screen screen-game" hidden="hidden" aria-labelledby="balloon-title">
+        <section id="screen-balloon" class="screen screen-game" hidden aria-labelledby="balloon-title">
           <h2 id="balloon-title" class="sr-only">Balloon Pop</h2>
           <div class="hud">
             <div class="hud-card"><p class="hud-label">Target color</p><p id="balloon-target" class="hud-value">Pop the Red balloons!</p></div>
@@ -111,42 +113,42 @@
           <div id="balloon-field" class="playfield" tabindex="0" aria-label="Balloon play area"></div>
         </section>
 
-        <section id="screen-abc" class="screen screen-game" hidden="hidden" aria-labelledby="abc-title">
+        <section id="screen-abc" class="screen screen-game" hidden aria-labelledby="abc-title">
           <h2 id="abc-title" class="game-heading">ABC Adventure</h2>
           <div id="abc-track" class="letter-track"></div>
           <div id="abc-stage" class="lesson-card"></div>
         </section>
 
-        <section id="screen-words" class="screen screen-game" hidden="hidden" aria-labelledby="words-title">
+        <section id="screen-words" class="screen screen-game" hidden aria-labelledby="words-title">
           <h2 id="words-title" class="game-heading">Word Maker</h2>
           <p id="words-level-label" class="soft-label">Level 1</p>
           <div id="words-stage" class="lesson-card"></div>
         </section>
 
-        <section id="screen-numbers" class="screen screen-game" hidden="hidden" aria-labelledby="numbers-title">
+        <section id="screen-numbers" class="screen screen-game" hidden aria-labelledby="numbers-title">
           <h2 id="numbers-title" class="game-heading">Number Fun</h2>
           <p id="numbers-level-label" class="soft-label">1 to 10</p>
           <div id="numbers-stage" class="lesson-card"></div>
         </section>
 
-        <section id="screen-math" class="screen screen-game" hidden="hidden" aria-labelledby="math-title">
+        <section id="screen-math" class="screen screen-game" hidden aria-labelledby="math-title">
           <h2 id="math-title" class="game-heading">Little Math</h2>
           <p id="math-level-label" class="soft-label">Let's add!</p>
           <div id="math-stage" class="lesson-card"></div>
         </section>
 
-        <section id="screen-memory" class="screen screen-game" hidden="hidden" aria-labelledby="memory-title">
+        <section id="screen-memory" class="screen screen-game" hidden aria-labelledby="memory-title">
           <h2 id="memory-title" class="game-heading">Memory Fun</h2>
           <p id="memory-status" class="soft-label">Find the pairs!</p>
           <div id="memory-grid" class="memory-grid"></div>
         </section>
 
-        <section id="screen-animals" class="screen screen-game" hidden="hidden" aria-labelledby="animals-title">
+        <section id="screen-animals" class="screen screen-game" hidden aria-labelledby="animals-title">
           <h2 id="animals-title" class="game-heading">Animal Fun</h2>
           <div id="animals-stage" class="lesson-card"></div>
         </section>
 
-        <section id="screen-rewards" class="screen" hidden="hidden" aria-labelledby="rewards-title">
+        <section id="screen-rewards" class="screen" hidden aria-labelledby="rewards-title">
           <h2 id="rewards-title" class="game-heading">Rewards</h2>
           <p id="rewards-stars" class="big-stars">⭐ 0 Stars</p>
           <h3 class="subhead">Badges</h3>
@@ -155,19 +157,19 @@
           <div id="prize-grid" class="rewards-grid"></div>
         </section>
 
-        <section id="screen-progress" class="screen" hidden="hidden" aria-labelledby="progress-title">
+        <section id="screen-progress" class="screen" hidden aria-labelledby="progress-title">
           <h2 id="progress-title" class="game-heading">My Progress</h2>
           <div id="progress-bars" class="progress-list"></div>
           <ul id="progress-stats" class="stat-list"></ul>
         </section>
 
-        <section id="screen-themes" class="screen" hidden="hidden" aria-labelledby="themes-title">
+        <section id="screen-themes" class="screen" hidden aria-labelledby="themes-title">
           <h2 id="themes-title" class="game-heading">Themes</h2>
           <p class="soft-label">Unlock cute worlds with stars!</p>
           <div id="theme-grid" class="rewards-grid"></div>
         </section>
 
-        <section id="screen-complete" class="screen" hidden="hidden" aria-labelledby="complete-title">
+        <section id="screen-complete" class="screen" hidden aria-labelledby="complete-title">
           <div class="lesson-card">
             <h2 id="complete-title" class="game-heading">You did it!</h2>
             <p id="complete-message" class="soft-label">Wonderful work!</p>
@@ -181,7 +183,7 @@
       </main>
     </div>
 
-    <div id="exit-modal" class="modal" hidden="hidden">
+    <div id="exit-modal" class="modal" hidden>
       <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="exit-title">
         <div class="mini-bear" aria-hidden="true"></div>
         <h2 id="exit-title">Do you want to stop playing?</h2>
@@ -193,7 +195,7 @@
       </div>
     </div>
 
-    <div id="daily-modal" class="modal" hidden="hidden">
+    <div id="daily-modal" class="modal" hidden>
       <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="daily-title">
         <p class="modal-emoji">🎁</p>
         <h2 id="daily-title">Today's Surprise!</h2>

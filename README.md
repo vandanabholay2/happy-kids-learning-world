@@ -11,3 +11,5 @@ Cute, colorful educational games for young children — colors, letters, words, 
 - Balloon Pop only: open `balloon-pop-game/index.html`
 
 Made by **VD Studio**.
+
+To sell this on Google Play, see `PLAY_STORE.md`.

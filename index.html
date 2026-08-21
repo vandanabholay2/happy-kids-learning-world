@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Happy Kids Learning World by VD Studio — a preschool learning world for little kids to play with colors, ABCs, counting and simple math." />
-    <title>Happy Kids Learning World · VD Studio</title>
+    <meta name="description" content="Happy Kids Learning World by VD Studio - a preschool learning world for little kids to play with colors, ABCs, counting and simple math." />
+    <title>Happy Kids Learning World</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body data-screen="home">
@@ -27,8 +27,8 @@
     <div id="app" class="app">
       <header class="topbar">
         <div class="topbar-left">
-          <button id="btn-home" class="icon-btn" type="button" hidden="hidden" aria-label="Home">🏠</button>
-          <button id="btn-back" class="icon-btn" type="button" hidden="hidden" aria-label="Back">🔙</button>
+          <button id="btn-home" class="icon-btn" type="button" hidden aria-label="Home">🏠</button>
+          <button id="btn-back" class="icon-btn" type="button" hidden aria-label="Back">🔙</button>
         </div>
         <p id="star-chip" class="star-chip" aria-live="polite">⭐ <span id="star-count">0</span></p>
         <div class="topbar-right">
@@ -37,7 +37,7 @@
             <span class="sound-label">Sound ON</span>
           </button>
           <button id="btn-settings" class="icon-btn" type="button" aria-label="Settings">⚙️</button>
-          <button id="btn-exit" class="icon-btn icon-btn--exit" type="button" hidden="hidden" aria-label="Exit game">⏹️ Exit</button>
+          <button id="btn-exit" class="icon-btn icon-btn--exit" type="button" hidden aria-label="Exit game">⏹️ Exit</button>
         </div>
       </header>
 
@@ -59,11 +59,10 @@
 
       <main id="app-main">
         <section id="screen-home" class="screen screen-home" aria-labelledby="home-title">
-          <p class="kicker">VD Studio</p>
+          <p class="kicker">Rainbow play</p>
           <h1 id="home-title" class="home-title">Happy Kids Learning World</h1>
           <p class="subtitle">Play and learn!</p>
-          <p class="studio-credit">Made with 💛 by VD Studio</p>
-          <p class="age-badge">Ages 3–5</p>
+          <p class="age-badge">Ages 3-5</p>
 
           <nav class="game-grid" aria-label="Preschool games">
             <button class="game-card" type="button" data-go="balloon">
@@ -95,7 +94,7 @@
           </nav>
         </section>
 
-        <section id="screen-balloon" class="screen screen-game" hidden="hidden" aria-labelledby="balloon-title">
+        <section id="screen-balloon" class="screen screen-game" hidden aria-labelledby="balloon-title">
           <h2 id="balloon-title" class="sr-only">Balloon Pop</h2>
           <div class="hud">
             <div class="hud-card">
@@ -112,38 +111,38 @@
           <p id="balloon-live" class="sr-only" aria-live="polite"></p>
         </section>
 
-        <section id="screen-abc" class="screen screen-game" hidden="hidden" aria-labelledby="abc-title">
+        <section id="screen-abc" class="screen screen-game" hidden aria-labelledby="abc-title">
           <h2 id="abc-title" class="game-heading">ABCs</h2>
           <div id="abc-track" class="letter-track" aria-label="Alphabet progress"></div>
           <div id="abc-stage" class="lesson-card"></div>
         </section>
 
-        <section id="screen-numbers" class="screen screen-game" hidden="hidden" aria-labelledby="numbers-title">
+        <section id="screen-numbers" class="screen screen-game" hidden aria-labelledby="numbers-title">
           <h2 id="numbers-title" class="game-heading">Count</h2>
           <p id="numbers-level-label" class="soft-label">1 to 5</p>
           <div id="numbers-stage" class="lesson-card"></div>
         </section>
 
-        <section id="screen-math" class="screen screen-game" hidden="hidden" aria-labelledby="math-title">
+        <section id="screen-math" class="screen screen-game" hidden aria-labelledby="math-title">
           <h2 id="math-title" class="game-heading">Plus</h2>
           <p id="math-level-label" class="soft-label">Let's add!</p>
           <div id="math-stage" class="lesson-card"></div>
         </section>
 
-        <section id="screen-rewards" class="screen" hidden="hidden" aria-labelledby="rewards-title">
+        <section id="screen-rewards" class="screen" hidden aria-labelledby="rewards-title">
           <h2 id="rewards-title" class="game-heading">🎁 Prizes</h2>
           <p class="soft-label">Get stars. Get prizes!</p>
           <p id="rewards-stars" class="big-stars">⭐ 0</p>
           <div id="rewards-grid" class="rewards-grid"></div>
         </section>
 
-        <section id="screen-progress" class="screen" hidden="hidden" aria-labelledby="progress-title">
+        <section id="screen-progress" class="screen" hidden aria-labelledby="progress-title">
           <h2 id="progress-title" class="game-heading">😊 Me</h2>
           <div id="progress-bars" class="progress-list"></div>
           <ul id="progress-stats" class="stat-list"></ul>
         </section>
 
-        <section id="screen-settings" class="screen" hidden="hidden" aria-labelledby="settings-title">
+        <section id="screen-settings" class="screen" hidden aria-labelledby="settings-title">
           <h2 id="settings-title" class="game-heading">⚙️ Settings</h2>
           <div class="lesson-card settings-card">
             <button id="settings-sound" class="choice-btn" type="button">🔊 Sound ON</button>
@@ -151,7 +150,7 @@
           </div>
         </section>
 
-        <section id="screen-complete" class="screen" hidden="hidden" aria-labelledby="complete-title">
+        <section id="screen-complete" class="screen" hidden aria-labelledby="complete-title">
           <div class="lesson-card complete-card">
             <h2 id="complete-title" class="game-heading">Great Job! 🎉</h2>
             <p id="complete-message" class="soft-label">You did so well!</p>
@@ -165,7 +164,7 @@
       </main>
     </div>
 
-    <div id="exit-modal" class="modal" hidden="hidden">
+    <div id="exit-modal" class="modal" hidden>
       <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="exit-title">
         <div class="mini-bear" aria-hidden="true"></div>
         <h2 id="exit-title">All done for now?</h2>
@@ -177,7 +176,7 @@
       </div>
     </div>
 
-    <div id="celebrate-modal" class="modal" hidden="hidden">
+    <div id="celebrate-modal" class="modal" hidden>
       <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="celebrate-title">
         <p class="modal-emoji" aria-hidden="true">🎉</p>
         <h2 id="celebrate-title">⭐ 100 Stars!</h2>
