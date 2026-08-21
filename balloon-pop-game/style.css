@@ -288,6 +288,12 @@ main {
   font-weight: 800;
 }
 
+.studio-credit {
+  margin: 0 0 12px;
+  color: #d81b60;
+  font-weight: 800;
+}
+
 .home-hint {
   margin: 0 0 20px;
   color: var(--muted);

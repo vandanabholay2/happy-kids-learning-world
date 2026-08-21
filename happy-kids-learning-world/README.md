@@ -1,5 +1,7 @@
 # Happy Kids Learning World
 
+**A VD Studio game**
+
 A cute, colorful educational game for young children. Learn colors, letters, words, numbers, math, memory, and animals — all in the browser.
 
 ## How to play
