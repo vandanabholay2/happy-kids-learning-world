@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="A colorful balloon-popping game that helps children learn colors." />
+    <title>Balloon Pop Learning Game</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="sparkle sparkle-1"></div>
+      <div class="sparkle sparkle-2"></div>
+      <div class="sparkle sparkle-3"></div>
+      <div class="cloud cloud-1"></div>
+      <div class="cloud cloud-2"></div>
+      <div class="cloud cloud-3"></div>
+      <div class="cloud cloud-4"></div>
+      <div class="hill hill-left"></div>
+      <div class="hill hill-right"></div>
+      <div class="grass"></div>
+    </div>
+
+    <a class="skip-link" href="#main">Skip to game</a>
+
+    <main id="main">
+      <section id="home-screen" class="screen screen--home" aria-labelledby="game-title">
+        <div class="home-balloons" aria-hidden="true">
+          <span class="deco-balloon deco-balloon--red"></span>
+          <span class="deco-balloon deco-balloon--blue"></span>
+          <span class="deco-balloon deco-balloon--green"></span>
+          <span class="deco-balloon deco-balloon--yellow"></span>
+          <span class="deco-balloon deco-balloon--purple"></span>
+          <span class="deco-balloon deco-balloon--orange"></span>
+        </div>
+
+        <div class="card home-card">
+          <p class="home-kicker">Learn colors</p>
+          <h1 id="game-title" class="game-title">Balloon Pop Learning Game</h1>
+          <p class="subtitle">Learn Colors &amp; Have Fun!</p>
+          <p class="home-hint">Pop the balloons that match the color at the top.</p>
+
+          <ul class="color-legend" aria-label="Game colors">
+            <li><span class="legend-dot" style="--swatch:#e53935"></span>Red</li>
+            <li><span class="legend-dot" style="--swatch:#1e88e5"></span>Blue</li>
+            <li><span class="legend-dot" style="--swatch:#43a047"></span>Green</li>
+            <li><span class="legend-dot" style="--swatch:#f6c90e"></span>Yellow</li>
+            <li><span class="legend-dot" style="--swatch:#8e24aa"></span>Purple</li>
+            <li><span class="legend-dot" style="--swatch:#fb8c00"></span>Orange</li>
+          </ul>
+
+          <button id="start-btn" class="btn btn--start" type="button">
+            Start Game
+          </button>
+        </div>
+      </section>
+
+      <section id="game-screen" class="screen screen--game" hidden aria-labelledby="target-heading">
+        <header class="hud">
+          <div class="hud-card target-card">
+            <h2 id="target-heading" class="sr-only">Target color</h2>
+            <p class="hud-label">Target color</p>
+            <p id="target-text" class="target-text" aria-live="polite">
+              <span id="target-swatch" class="color-swatch" aria-hidden="true"></span>
+              <span>Pop the <span id="target-name">Red</span> balloons!</span>
+            </p>
+          </div>
+
+          <dl class="stats">
+            <div class="hud-card stat-card">
+              <dt>Score</dt>
+              <dd id="score-value">0</dd>
+            </div>
+            <div class="hud-card stat-card">
+              <dt>Level</dt>
+              <dd id="level-value">1</dd>
+            </div>
+            <div class="hud-card stat-card stat-card--time">
+              <dt>Time</dt>
+              <dd>
+                <span id="time-value">60</span>
+                <span class="sr-only">seconds remaining</span>
+              </dd>
+            </div>
+          </dl>
+
+          <button id="sound-btn" class="btn btn--icon" type="button" aria-pressed="false" aria-label="Turn sound on">
+            <span class="sound-icon" aria-hidden="true">🔇</span>
+            <span class="sound-text">Sound Off</span>
+          </button>
+        </header>
+
+        <div class="progress-row">
+          <div class="progress-block">
+            <div class="progress-meta">
+              <span>Time left</span>
+              <span id="time-progress-label">60s</span>
+            </div>
+            <div
+              id="time-progress"
+              class="progress-track"
+              role="progressbar"
+              aria-label="Time remaining"
+              aria-valuemin="0"
+              aria-valuemax="60"
+              aria-valuenow="60"
+            >
+              <div id="time-bar" class="progress-fill progress-fill--time"></div>
+            </div>
+          </div>
+          <div class="progress-block">
+            <div class="progress-meta">
+              <span>Next level</span>
+              <span id="level-progress-label">0 / 31</span>
+            </div>
+            <div
+              id="level-progress"
+              class="progress-track"
+              role="progressbar"
+              aria-label="Progress to next level"
+              aria-valuemin="0"
+              aria-valuemax="31"
+              aria-valuenow="0"
+            >
+              <div id="level-bar" class="progress-fill progress-fill--level"></div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          id="game-area"
+          class="game-area"
+          tabindex="0"
+          aria-label="Balloon play area. Click or tap matching balloons. Press Space or Enter to pop the nearest matching balloon."
+        ></div>
+
+        <p id="feedback" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+        <div id="level-banner" class="level-banner" aria-live="polite"></div>
+      </section>
+
+      <section id="gameover-screen" class="screen screen--over" hidden aria-labelledby="over-title">
+        <div class="card over-card">
+          <p class="over-stars" aria-hidden="true">⭐ 🎉 ⭐</p>
+          <h2 id="over-title" class="over-title">Great Job! 🎉</h2>
+          <p class="over-lead">You learned colors and popped balloons!</p>
+
+          <ul class="results">
+            <li>
+              <span>Final score</span>
+              <strong id="final-score">0</strong>
+            </li>
+            <li>
+              <span>Level reached</span>
+              <strong id="final-level">1</strong>
+            </li>
+            <li>
+              <span>Correct pops</span>
+              <strong id="final-correct">0</strong>
+            </li>
+            <li>
+              <span>Wrong pops</span>
+              <strong id="final-wrong">0</strong>
+            </li>
+          </ul>
+
+          <button id="play-again-btn" class="btn btn--start" type="button">
+            Play Again
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <p id="status-live" class="sr-only" aria-live="assertive"></p>
+
+    <script src="script.js"></script>
+  </body>
+</html>

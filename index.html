@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="A preschool learning world for little kids to play with colors, ABCs, counting and simple math." />
+    <title>Happy Kids Learning World</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-screen="home">
+    <div class="world-bg" aria-hidden="true">
+      <div class="rainbow"></div>
+      <div class="sun"></div>
+      <div class="cloud c1"></div>
+      <div class="cloud c2"></div>
+      <div class="cloud c3"></div>
+      <div class="cloud c4"></div>
+      <span class="float-balloon b-red"></span>
+      <span class="float-balloon b-blue"></span>
+      <span class="float-balloon b-yellow"></span>
+      <span class="float-balloon b-green"></span>
+      <div class="hills"></div>
+    </div>
+
+    <a class="skip-link" href="#app-main">Skip to games</a>
+
+    <div id="app" class="app">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-home" class="icon-btn" type="button" hidden="hidden" aria-label="Home">🏠</button>
+          <button id="btn-back" class="icon-btn" type="button" hidden="hidden" aria-label="Back">🔙</button>
+        </div>
+        <p id="star-chip" class="star-chip" aria-live="polite">⭐ <span id="star-count">0</span></p>
+        <div class="topbar-right">
+          <button id="btn-sound" class="icon-btn icon-btn--sound" type="button" aria-pressed="true" aria-label="Sound on">
+            <span class="sound-icon" aria-hidden="true">🔊</span>
+            <span class="sound-label">Sound ON</span>
+          </button>
+          <button id="btn-settings" class="icon-btn" type="button" aria-label="Settings">⚙️</button>
+          <button id="btn-exit" class="icon-btn icon-btn--exit" type="button" hidden="hidden" aria-label="Exit game">⏹️ Exit</button>
+        </div>
+      </header>
+
+      <aside id="mascot" class="mascot" data-mood="idle" data-kind="bear" aria-hidden="true">
+        <div class="mascot-hat"></div>
+        <div class="mascot-ear ear-left"></div>
+        <div class="mascot-ear ear-right"></div>
+        <div class="mascot-head">
+          <div class="mascot-eye eye-left"><span></span></div>
+          <div class="mascot-eye eye-right"><span></span></div>
+          <div class="mascot-blush blush-left"></div>
+          <div class="mascot-blush blush-right"></div>
+          <div class="mascot-nose"></div>
+          <div class="mascot-mouth"></div>
+        </div>
+        <div class="mascot-body"></div>
+        <p class="mascot-sparkle">✨</p>
+      </aside>
+
+      <main id="app-main">
+        <section id="screen-home" class="screen screen-home" aria-labelledby="home-title">
+          <p class="kicker">🌈 Preschool Play</p>
+          <h1 id="home-title" class="home-title">Happy Kids Learning World</h1>
+          <p class="subtitle">Play and learn!</p>
+          <p class="age-badge">Ages 3–5</p>
+
+          <nav class="game-grid" aria-label="Preschool games">
+            <button class="game-card" type="button" data-go="balloon">
+              <span class="game-emoji">🎈</span>
+              <span class="game-name">Colors</span>
+              <span class="game-tag">Pop balloons</span>
+            </button>
+            <button class="game-card" type="button" data-go="abc">
+              <span class="game-emoji">🔤</span>
+              <span class="game-name">ABCs</span>
+              <span class="game-tag">See letters</span>
+            </button>
+            <button class="game-card" type="button" data-go="numbers">
+              <span class="game-emoji">🔢</span>
+              <span class="game-name">Count</span>
+              <span class="game-tag">1 to 10</span>
+            </button>
+            <button class="game-card" type="button" data-go="math">
+              <span class="game-emoji">➕</span>
+              <span class="game-name">Plus</span>
+              <span class="game-tag">Easy math</span>
+            </button>
+          </nav>
+
+          <nav class="hub-row" aria-label="Stars, prizes and progress">
+            <button class="hub-chip" type="button" data-go="rewards">⭐ Stars</button>
+            <button class="hub-chip" type="button" data-go="rewards">🎁 Prizes</button>
+            <button class="hub-chip" type="button" data-go="progress">😊 Me</button>
+          </nav>
+        </section>
+
+        <section id="screen-balloon" class="screen screen-game" hidden="hidden" aria-labelledby="balloon-title">
+          <h2 id="balloon-title" class="sr-only">Balloon Pop</h2>
+          <div class="hud">
+            <div class="hud-card">
+              <p class="hud-label">Target color</p>
+              <p id="balloon-target" class="hud-value">Pop the Red balloons!</p>
+            </div>
+            <div class="hud-stats">
+              <div class="hud-card"><p class="hud-label">Score</p><p id="balloon-score" class="hud-value">0</p></div>
+              <div class="hud-card"><p class="hud-label">Level</p><p id="balloon-level" class="hud-value">1</p></div>
+              <div class="hud-card"><p class="hud-label">Time</p><p id="balloon-time" class="hud-value">45</p></div>
+            </div>
+          </div>
+          <div id="balloon-field" class="playfield" tabindex="0" aria-label="Balloon play area. Press Space or Enter to pop the nearest matching balloon."></div>
+          <p id="balloon-live" class="sr-only" aria-live="polite"></p>
+        </section>
+
+        <section id="screen-abc" class="screen screen-game" hidden="hidden" aria-labelledby="abc-title">
+          <h2 id="abc-title" class="game-heading">ABCs</h2>
+          <div id="abc-track" class="letter-track" aria-label="Alphabet progress"></div>
+          <div id="abc-stage" class="lesson-card"></div>
+        </section>
+
+        <section id="screen-numbers" class="screen screen-game" hidden="hidden" aria-labelledby="numbers-title">
+          <h2 id="numbers-title" class="game-heading">Count</h2>
+          <p id="numbers-level-label" class="soft-label">1 to 5</p>
+          <div id="numbers-stage" class="lesson-card"></div>
+        </section>
+
+        <section id="screen-math" class="screen screen-game" hidden="hidden" aria-labelledby="math-title">
+          <h2 id="math-title" class="game-heading">Plus</h2>
+          <p id="math-level-label" class="soft-label">Let's add!</p>
+          <div id="math-stage" class="lesson-card"></div>
+        </section>
+
+        <section id="screen-rewards" class="screen" hidden="hidden" aria-labelledby="rewards-title">
+          <h2 id="rewards-title" class="game-heading">🎁 Prizes</h2>
+          <p class="soft-label">Get stars. Get prizes!</p>
+          <p id="rewards-stars" class="big-stars">⭐ 0</p>
+          <div id="rewards-grid" class="rewards-grid"></div>
+        </section>
+
+        <section id="screen-progress" class="screen" hidden="hidden" aria-labelledby="progress-title">
+          <h2 id="progress-title" class="game-heading">😊 Me</h2>
+          <div id="progress-bars" class="progress-list"></div>
+          <ul id="progress-stats" class="stat-list"></ul>
+        </section>
+
+        <section id="screen-settings" class="screen" hidden="hidden" aria-labelledby="settings-title">
+          <h2 id="settings-title" class="game-heading">⚙️ Settings</h2>
+          <div class="lesson-card settings-card">
+            <button id="settings-sound" class="choice-btn" type="button">🔊 Sound ON</button>
+            <p class="soft-label">Just play. Just learn. Just smile!</p>
+          </div>
+        </section>
+
+        <section id="screen-complete" class="screen" hidden="hidden" aria-labelledby="complete-title">
+          <div class="lesson-card complete-card">
+            <h2 id="complete-title" class="game-heading">Great Job! 🎉</h2>
+            <p id="complete-message" class="soft-label">You did so well!</p>
+            <p id="complete-stars" class="big-stars">⭐ 0</p>
+            <div class="choice-row">
+              <button id="complete-again" class="choice-btn choice-btn--go" type="button">Play Again</button>
+              <button id="complete-home" class="choice-btn" type="button">🏠 Home</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="exit-modal" class="modal" hidden="hidden">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="exit-title">
+        <div class="mini-bear" aria-hidden="true"></div>
+        <h2 id="exit-title">All done for now?</h2>
+        <p>Your stars are safe!</p>
+        <div class="choice-row">
+          <button id="keep-playing" class="choice-btn choice-btn--go" type="button">▶️ Play more</button>
+          <button id="exit-game" class="choice-btn" type="button">🏠 Home</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="celebrate-modal" class="modal" hidden="hidden">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="celebrate-title">
+        <p class="modal-emoji" aria-hidden="true">🎉</p>
+        <h2 id="celebrate-title">⭐ 100 Stars!</h2>
+        <p id="celebrate-copy">AMAZING!</p>
+        <button id="celebrate-ok" class="choice-btn choice-btn--go" type="button">Yay!</button>
+      </div>
+    </div>
+
+    <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+    <p id="status-live" class="sr-only" aria-live="assertive"></p>
+
+    <script src="script.js"></script>
+  </body>
+</html>

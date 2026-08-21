@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Happy Kids Learning World - a cute colorful game for learning colors, letters, words, numbers, math, memory and animals." />
+    <title>Happy Kids Learning World</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-screen="home" data-theme="rainbow">
+    <div class="world-bg" aria-hidden="true">
+      <div class="rainbow"></div>
+      <div class="sun"></div>
+      <div class="cloud c1"></div>
+      <div class="cloud c2"></div>
+      <div class="cloud c3"></div>
+      <span class="deco-star s1">⭐</span>
+      <span class="deco-star s2">✨</span>
+      <span class="float-balloon b-red"></span>
+      <span class="float-balloon b-blue"></span>
+      <span class="float-balloon b-yellow"></span>
+      <div class="hills"></div>
+    </div>
+
+    <a class="skip-link" href="#app-main">Skip to games</a>
+
+    <div id="app" class="app">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-home" class="icon-btn" type="button" hidden="hidden" aria-label="Home">🏠</button>
+          <button id="btn-back" class="icon-btn" type="button" hidden="hidden" aria-label="Back">🔙</button>
+        </div>
+        <p class="star-chip" aria-live="polite">⭐ <span id="star-count">0</span></p>
+        <div class="topbar-right">
+          <button id="btn-sound" class="icon-btn icon-btn--sound" type="button" aria-pressed="true" aria-label="Sound on">
+            <span class="sound-icon" aria-hidden="true">🔊</span>
+            <span class="sound-label">Sound ON</span>
+          </button>
+          <button id="btn-exit" class="icon-btn icon-btn--exit" type="button" hidden="hidden" aria-label="Exit game">⏹️ Exit</button>
+        </div>
+      </header>
+
+      <aside id="mascot" class="mascot" data-mood="idle" data-kind="bear" aria-hidden="true">
+        <div class="mascot-hat"></div>
+        <div class="mascot-ear ear-left"></div>
+        <div class="mascot-ear ear-right"></div>
+        <div class="mascot-head">
+          <div class="mascot-eye eye-left"><span></span></div>
+          <div class="mascot-eye eye-right"><span></span></div>
+          <div class="mascot-blush blush-left"></div>
+          <div class="mascot-blush blush-right"></div>
+          <div class="mascot-nose"></div>
+          <div class="mascot-mouth"></div>
+        </div>
+        <div class="mascot-body"></div>
+        <p class="mascot-sparkle">✨</p>
+      </aside>
+
+      <main id="app-main">
+        <section id="screen-home" class="screen" aria-labelledby="home-title">
+          <p class="kicker">Rainbow play</p>
+          <h1 id="home-title" class="home-title">Happy Kids<br />Learning World</h1>
+          <p class="subtitle">Learn • Play • Smile!</p>
+          <p id="mascot-line" class="speech">Hi! Let's learn something fun!</p>
+
+          <button id="daily-btn" class="daily-btn" type="button" hidden="hidden">🎁 Today's Surprise!</button>
+
+          <nav class="game-grid" aria-label="Learning games">
+            <button class="game-card" type="button" data-go="balloon"><span class="game-emoji">🎈</span><span class="game-name">Balloon Pop</span><span class="game-tag">Learn Colors</span></button>
+            <button class="game-card" type="button" data-go="abc"><span class="game-emoji">🔤</span><span class="game-name">ABC Adventure</span><span class="game-tag">Learn Letters</span></button>
+            <button class="game-card" type="button" data-go="words"><span class="game-emoji">🧩</span><span class="game-name">Word Maker</span><span class="game-tag">Make Words</span></button>
+            <button class="game-card" type="button" data-go="numbers"><span class="game-emoji">🔢</span><span class="game-name">Number Fun</span><span class="game-tag">Learn Numbers</span></button>
+            <button class="game-card" type="button" data-go="math"><span class="game-emoji">➕</span><span class="game-name">Little Math</span><span class="game-tag">Learn Math</span></button>
+            <button class="game-card" type="button" data-go="memory"><span class="game-emoji">🧠</span><span class="game-name">Memory Fun</span><span class="game-tag">Match &amp; Remember</span></button>
+            <button class="game-card" type="button" data-go="animals"><span class="game-emoji">🐶</span><span class="game-name">Animal Fun</span><span class="game-tag">Animals &amp; Sounds</span></button>
+            <button class="game-card" type="button" data-go="rewards"><span class="game-emoji">🏆</span><span class="game-name">Rewards</span><span class="game-tag">My Stars &amp; Badges</span></button>
+          </nav>
+
+          <nav class="hub-row" aria-label="World and progress">
+            <button class="hub-chip" type="button" data-go="world">🗺️ Learning World</button>
+            <button class="hub-chip" type="button" data-go="progress">📊 My Progress</button>
+            <button class="hub-chip" type="button" data-go="themes">🎨 Themes</button>
+          </nav>
+        </section>
+
+        <section id="screen-world" class="screen" hidden="hidden" aria-labelledby="world-title">
+          <h2 id="world-title" class="game-heading">Learning World</h2>
+          <p class="soft-label">Tap a land to play!</p>
+          <div class="world-map">
+            <button class="land" type="button" data-go="balloon">🎈 Color Land</button>
+            <button class="land" type="button" data-go="abc">🔤 ABC Land</button>
+            <button class="land" type="button" data-go="words">🧩 Word Land</button>
+            <button class="land" type="button" data-go="numbers">🔢 Number Land</button>
+            <button class="land" type="button" data-go="math">➕ Math Land</button>
+            <button class="land" type="button" data-go="memory">🧠 Memory Garden</button>
+            <button class="land" type="button" data-go="animals">🐶 Animal Park</button>
+          </div>
+        </section>
+
+        <section id="screen-balloon" class="screen screen-game" hidden="hidden" aria-labelledby="balloon-title">
+          <h2 id="balloon-title" class="sr-only">Balloon Pop</h2>
+          <div class="hud">
+            <div class="hud-card"><p class="hud-label">Target color</p><p id="balloon-target" class="hud-value">Pop the Red balloons!</p></div>
+            <div class="hud-stats">
+              <div class="hud-card"><p class="hud-label">Score</p><p id="balloon-score" class="hud-value">0</p></div>
+              <div class="hud-card"><p class="hud-label">Level</p><p id="balloon-level" class="hud-value">1</p></div>
+              <div class="hud-card"><p class="hud-label">Time</p><p id="balloon-time" class="hud-value">45</p></div>
+            </div>
+          </div>
+          <div id="balloon-field" class="playfield" tabindex="0" aria-label="Balloon play area"></div>
+        </section>
+
+        <section id="screen-abc" class="screen screen-game" hidden="hidden" aria-labelledby="abc-title">
+          <h2 id="abc-title" class="game-heading">ABC Adventure</h2>
+          <div id="abc-track" class="letter-track"></div>
+          <div id="abc-stage" class="lesson-card"></div>
+        </section>
+
+        <section id="screen-words" class="screen screen-game" hidden="hidden" aria-labelledby="words-title">
+          <h2 id="words-title" class="game-heading">Word Maker</h2>
+          <p id="words-level-label" class="soft-label">Level 1</p>
+          <div id="words-stage" class="lesson-card"></div>
+        </section>
+
+        <section id="screen-numbers" class="screen screen-game" hidden="hidden" aria-labelledby="numbers-title">
+          <h2 id="numbers-title" class="game-heading">Number Fun</h2>
+          <p id="numbers-level-label" class="soft-label">1 to 10</p>
+          <div id="numbers-stage" class="lesson-card"></div>
+        </section>
+
+        <section id="screen-math" class="screen screen-game" hidden="hidden" aria-labelledby="math-title">
+          <h2 id="math-title" class="game-heading">Little Math</h2>
+          <p id="math-level-label" class="soft-label">Let's add!</p>
+          <div id="math-stage" class="lesson-card"></div>
+        </section>
+
+        <section id="screen-memory" class="screen screen-game" hidden="hidden" aria-labelledby="memory-title">
+          <h2 id="memory-title" class="game-heading">Memory Fun</h2>
+          <p id="memory-status" class="soft-label">Find the pairs!</p>
+          <div id="memory-grid" class="memory-grid"></div>
+        </section>
+
+        <section id="screen-animals" class="screen screen-game" hidden="hidden" aria-labelledby="animals-title">
+          <h2 id="animals-title" class="game-heading">Animal Fun</h2>
+          <div id="animals-stage" class="lesson-card"></div>
+        </section>
+
+        <section id="screen-rewards" class="screen" hidden="hidden" aria-labelledby="rewards-title">
+          <h2 id="rewards-title" class="game-heading">Rewards</h2>
+          <p id="rewards-stars" class="big-stars">⭐ 0 Stars</p>
+          <h3 class="subhead">Badges</h3>
+          <div id="badge-grid" class="rewards-grid"></div>
+          <h3 class="subhead">Prizes</h3>
+          <div id="prize-grid" class="rewards-grid"></div>
+        </section>
+
+        <section id="screen-progress" class="screen" hidden="hidden" aria-labelledby="progress-title">
+          <h2 id="progress-title" class="game-heading">My Progress</h2>
+          <div id="progress-bars" class="progress-list"></div>
+          <ul id="progress-stats" class="stat-list"></ul>
+        </section>
+
+        <section id="screen-themes" class="screen" hidden="hidden" aria-labelledby="themes-title">
+          <h2 id="themes-title" class="game-heading">Themes</h2>
+          <p class="soft-label">Unlock cute worlds with stars!</p>
+          <div id="theme-grid" class="rewards-grid"></div>
+        </section>
+
+        <section id="screen-complete" class="screen" hidden="hidden" aria-labelledby="complete-title">
+          <div class="lesson-card">
+            <h2 id="complete-title" class="game-heading">You did it!</h2>
+            <p id="complete-message" class="soft-label">Wonderful work!</p>
+            <p id="complete-stars" class="big-stars">⭐ 0</p>
+            <div class="choice-row">
+              <button id="complete-again" class="choice-btn choice-btn--go" type="button">Play Again</button>
+              <button id="complete-home" class="choice-btn" type="button">🏠 Home</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="exit-modal" class="modal" hidden="hidden">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="exit-title">
+        <div class="mini-bear" aria-hidden="true"></div>
+        <h2 id="exit-title">Do you want to stop playing?</h2>
+        <p>Your stars are safe!</p>
+        <div class="choice-row">
+          <button id="keep-playing" class="choice-btn choice-btn--go" type="button">▶️ Keep Playing</button>
+          <button id="exit-game" class="choice-btn" type="button">🏠 Exit Game</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="daily-modal" class="modal" hidden="hidden">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="daily-title">
+        <p class="modal-emoji">🎁</p>
+        <h2 id="daily-title">Today's Surprise!</h2>
+        <p>⭐ +20 Stars</p>
+        <button id="daily-collect" class="choice-btn choice-btn--go" type="button">Collect</button>
+      </div>
+    </div>
+
+    <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+    <p id="status-live" class="sr-only" aria-live="assertive"></p>
+    <script src="script.js"></script>
+  </body>
+</html>
