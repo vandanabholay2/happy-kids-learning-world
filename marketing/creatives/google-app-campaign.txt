@@ -1,0 +1,4 @@
+Placeholder: Google Ads app campaign.
+
+Use the Play listing, feature graphic (1024x500), and icon (512x512).
+Track installs with Play campaign URLs, not an in-game ads SDK.

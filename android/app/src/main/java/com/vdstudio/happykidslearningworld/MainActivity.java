@@ -8,6 +8,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(GooglePlayBillingPlugin.class);
+        registerPlugin(ChildDirectedAdsPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

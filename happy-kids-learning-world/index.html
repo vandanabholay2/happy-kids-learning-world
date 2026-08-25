@@ -115,6 +115,10 @@
             <button class="game-card" type="button" data-go="themes"><span class="game-emoji">🌈</span><span class="game-name">Worlds</span><span class="game-tag">Cute Places</span></button>
           </nav>
           <button id="home-parent-link" class="parent-link" type="button">⚙️ Parent Area</button>
+          <div id="home-ad-slot" class="home-ad-slot" hidden>
+            <p class="ad-slot-label">Advertisement</p>
+            <p class="ad-slot-note">This is not a game button. A small ad may appear below on Android.</p>
+          </div>
         </section>
 
         <section id="screen-world" class="screen" hidden aria-labelledby="world-title">
@@ -232,12 +236,17 @@
           <div class="lesson-card parent-card">
             <h3 class="subhead">Happy Kids Premium</h3>
             <p id="parent-premium-status" class="premium-status">Status: FREE</p>
+            <p id="parent-ads-status" class="soft-label">Free version may show a small home banner.</p>
             <p id="parent-billing-note" class="soft-label" hidden>Premium buying needs mobile data or Wi-Fi. Free games still work.</p>
             <div class="choice-row">
-              <button id="btn-learn-premium" class="choice-btn choice-btn--go" type="button">Happy Kids Premium</button>
+              <button id="btn-learn-premium" class="choice-btn choice-btn--go" type="button">Unlock Premium</button>
               <button id="btn-restore" class="choice-btn" type="button">Restore Purchases</button>
             </div>
-            <p id="parent-premium-ok" class="soft-label" hidden>Premium Unlocked</p>
+            <p id="parent-premium-ok" class="soft-label" hidden>Ads Removed ✓</p>
+          </div>
+          <div class="lesson-card parent-card">
+            <h3 class="subhead">Advertising</h3>
+            <p id="parent-ads-note" class="soft-label">Ads are child-directed, not personalized, and never appear during play. Premium removes them.</p>
           </div>
           <div class="lesson-card parent-card">
             <h3 class="subhead">Settings</h3>
@@ -264,6 +273,7 @@
             <li>More Badges</li>
             <li>More Rewards</li>
             <li>Detailed Learning Progress</li>
+            <li>No Ads</li>
           </ul>
           <p id="premium-play-price" class="premium-status"></p>
           <p id="premium-price-note" class="soft-label">Price comes from Google Play. This uses a little internet.</p>
@@ -296,6 +306,13 @@
             <h2 id="complete-title" class="game-heading">You did it!</h2>
             <p id="complete-message" class="soft-label">Wonderful work!</p>
             <p id="complete-stars" class="big-stars">⭐ 0</p>
+            <div id="bonus-reward-row" class="bonus-reward-row" hidden>
+              <p class="soft-label">Would you like a bonus reward?</p>
+              <div class="choice-row">
+                <button id="bonus-watch" class="choice-btn" type="button">Watch</button>
+                <button id="bonus-no" class="choice-btn choice-btn--go" type="button">No Thanks</button>
+              </div>
+            </div>
             <div class="choice-row">
               <button id="complete-again" class="choice-btn choice-btn--go" type="button">Play Again</button>
               <button id="complete-home" class="choice-btn" type="button">🏠 Home</button>
@@ -340,7 +357,10 @@
     <script src="math-engine.js"></script>
     <script src="word-data.js"></script>
     <script src="premium-config.js"></script>
+    <script src="ads-config.js"></script>
+    <script src="analytics.js"></script>
     <script src="billing.js"></script>
+    <script src="ads.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

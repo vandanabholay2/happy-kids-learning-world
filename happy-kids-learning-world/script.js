@@ -252,6 +252,22 @@
     return window.HappyKidsBilling;
   }
 
+  function adsApi() {
+    return window.HappyKidsAds;
+  }
+
+  function analyticsApi() {
+    return window.HappyKidsAnalytics;
+  }
+
+  function syncAds() {
+    const api = adsApi();
+    if (!api) return;
+    try {
+      if (typeof api.syncPremium === "function") api.syncPremium();
+    } catch (err) {}
+  }
+
   function isPremiumUser() {
     return premiumStatus === "premium";
   }
@@ -283,6 +299,7 @@
         premiumReason = "unavailable";
         applyPremiumThemeGuard();
         renderHome();
+        syncAds();
         return premiumStatus;
       }
       try {
@@ -301,6 +318,7 @@
       }
       applyPremiumThemeGuard();
       renderHome();
+      syncAds();
       return premiumStatus;
     } finally {
       premiumCheckBusy = false;
@@ -345,6 +363,12 @@
     renderHome();
     renderParent();
     renderPremiumScreen();
+    if (adsApi() && typeof adsApi().removeAdsForPremiumUser === "function") {
+      adsApi().removeAdsForPremiumUser();
+    }
+    if (analyticsApi() && typeof analyticsApi().premiumPurchaseCompleted === "function") {
+      analyticsApi().premiumPurchaseCompleted();
+    }
     if (alreadyPremium || (options && options.silent)) {
       if (options && options.restored) live("Premium restored successfully! 🎉");
       return;
@@ -542,6 +566,16 @@
     }
     ok.hidden = !isPremiumUser();
     learn.hidden = isPremiumUser();
+    if (learn) learn.textContent = "Unlock Premium";
+    const adsStatus = $("parent-ads-status");
+    const adsNote = $("parent-ads-note");
+    if (isPremiumUser()) {
+      if (adsStatus) adsStatus.textContent = "Ads Removed ✓";
+      if (adsNote) adsNote.textContent = "Premium is active. Advertising is turned off.";
+    } else {
+      if (adsStatus) adsStatus.textContent = "Free version may show a small home banner. Premium removes ads.";
+      if (adsNote) adsNote.textContent = "Ads are child-directed, not personalized, and never appear during play. Premium removes them.";
+    }
   }
 
   function renderPremiumScreen() {
@@ -550,7 +584,7 @@
     const priceEl = $("premium-play-price");
     if (isPremiumUser()) {
       buy.hidden = true;
-      note.textContent = "Premium Unlocked";
+      note.textContent = "Premium Unlocked. Ads Removed.";
       if (priceEl) priceEl.textContent = "";
       return;
     }
@@ -810,6 +844,9 @@
     $("star-chip").hidden = id === "splash";
     const line = $("mascot-line");
     if (line) line.textContent = "Choose a fun world to play!";
+    if (adsApi() && typeof adsApi().onScreenChanged === "function") {
+      adsApi().onScreenChanged(id);
+    }
   }
 
   function stopCurrent() {
@@ -822,10 +859,18 @@
     $("balloon-field").classList.remove("is-paused");
   }
 
-  function goHome() {
+  function goHome(options) {
+    const fromComplete = document.body.dataset.screen === "complete";
+    const skipAds = !!(options && options.skipAds);
+    if (skipAds && adsApi() && typeof adsApi().cancelPendingInterstitial === "function") {
+      adsApi().cancelPendingInterstitial();
+    }
     stopCurrent();
     showScreen("home");
     renderHome();
+    if (!skipAds && fromComplete && adsApi() && typeof adsApi().maybeShowInterstitialAfterHome === "function") {
+      adsApi().maybeShowInterstitialAfterHome();
+    }
   }
 
   function openGame(name) {
@@ -840,6 +885,7 @@
     const map = { balloon: Balloon, abc: Abc, words: Words, numbers: Numbers, math: MathGame, memory: Memory, animals: Animals };
     currentGame = map[name];
     showScreen(name);
+    if (analyticsApi() && typeof analyticsApi().gameStarted === "function") analyticsApi().gameStarted();
     currentGame.start();
   }
 
@@ -862,6 +908,9 @@
     setMascot("complete");
     Sound.play("complete");
     confetti();
+    if (analyticsApi() && typeof analyticsApi().gameCompleted === "function") analyticsApi().gameCompleted();
+    if (adsApi() && typeof adsApi().markSessionComplete === "function") adsApi().markSessionComplete();
+    if (adsApi() && typeof adsApi().updateBonusUi === "function") adsApi().updateBonusUi();
   }
 
   function praise(ok) {
@@ -1974,7 +2023,7 @@
     $("exit-modal").hidden = true;
     Sound.play("exit");
     save();
-    goHome();
+    goHome({ skipAds: true });
   }
 
   function collectDaily() {
@@ -2038,6 +2087,7 @@
       renderPremiumScreen();
       showScreen("premium");
       loadPlayProduct();
+      if (analyticsApi() && typeof analyticsApi().premiumScreenOpened === "function") analyticsApi().premiumScreenOpened();
     });
     $("btn-restore").addEventListener("click", () => { Sound.play("click"); restorePurchases(); });
     $("btn-premium-restore").addEventListener("click", () => { Sound.play("click"); restorePurchases(); });
@@ -2051,12 +2101,14 @@
     window.addEventListener("online", () => {
       applyLiteMode();
       checkPremiumStatus();
+      syncAds();
       const screen = document.body.dataset.screen;
       if (screen === "premium" || screen === "parent") loadPlayProduct();
     });
     window.addEventListener("offline", () => {
       renderParent();
       renderPremiumScreen();
+      if (adsApi() && typeof adsApi().hideAds === "function") adsApi().hideAds();
     });
     try {
       const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
@@ -2067,8 +2119,32 @@
     $("btn-exit").addEventListener("click", () => { Sound.play("click"); openExit(); });
     $("keep-playing").addEventListener("click", keepPlaying);
     $("exit-game").addEventListener("click", exitGame);
-    $("complete-home").addEventListener("click", goHome);
-    $("complete-again").addEventListener("click", () => { if (completeReplay) completeReplay(); });
+    $("complete-home").addEventListener("click", () => goHome());
+    $("complete-again").addEventListener("click", () => {
+      if (adsApi() && typeof adsApi().cancelPendingInterstitial === "function") {
+        adsApi().cancelPendingInterstitial();
+      }
+      if (completeReplay) completeReplay();
+    });
+    const bonusWatch = $("bonus-watch");
+    const bonusNo = $("bonus-no");
+    if (bonusWatch) {
+      bonusWatch.addEventListener("click", async () => {
+        if (!adsApi() || typeof adsApi().showRewardedAd !== "function") return;
+        const result = await adsApi().showRewardedAd();
+        if (result && result.shown && result.rewarded !== false) {
+          addStars(2);
+          live("Bonus stars for you!");
+        }
+        if (adsApi().updateBonusUi) adsApi().updateBonusUi();
+      });
+    }
+    if (bonusNo) {
+      bonusNo.addEventListener("click", () => {
+        const row = $("bonus-reward-row");
+        if (row) row.hidden = true;
+      });
+    }
     $("daily-btn").addEventListener("click", () => { $("daily-modal").hidden = false; });
     $("daily-collect").addEventListener("click", collectDaily);
     $("btn-sound").addEventListener("click", () => {
@@ -2108,6 +2184,7 @@
     renderHome();
     showScreen("splash");
     checkPremiumStatus();
+    if (adsApi() && typeof adsApi().initializeAds === "function") adsApi().initializeAds();
   }
 
   init();

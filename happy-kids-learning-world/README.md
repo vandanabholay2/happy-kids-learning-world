@@ -33,7 +33,7 @@ Sound is optional. Tap **Sound ON / Sound OFF**. Nothing plays until a child tap
 ## Notes
 
 - Progress is saved only on this device (browser storage).
-- There are no ads and no accounts.
+- Browser play has no ads. The Android app may show child-directed ads on the home screen for the free version; Premium removes them.
 - Optional Happy Kids Premium is sold only in the Android app through Google Play Billing, behind the Parent Area.
 - Animal sounds use files in `assets/sounds/` when present.
 

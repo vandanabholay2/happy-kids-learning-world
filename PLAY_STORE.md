@@ -47,9 +47,9 @@ Kids can learn:
 - Memory matching
 - Animals and sounds
 
-Made for young children. No ads, no chat, and no login. Progress stays on the device.
+Made for young children. No chat and no login. Progress stays on the device.
 
-Free games are ready to play. Optional Happy Kids Premium is sold only through Google Play, behind a Parent Area.
+The free version may show small, child-directed ads on the home screen and only after a game is finished. Ads are never shown during play. Optional Happy Kids Premium removes ads and unlocks more learning. Premium is sold only through Google Play, behind a Parent Area.
 
 A parent can unlock Premium. Children just play and learn.
 
@@ -70,11 +70,13 @@ Because this is a children's app:
 
 1. Target audience: ages 5 and under (and 6-8 if you want).
 2. Enroll in the Families policy / Designed for Families.
-3. Fill in the Data safety form: no data shared, no data collected off the device.
+3. Fill in the Data safety form. After ads are enabled, this form must mention advertising via Google AdMob. Do not leave the old “no ads / no data” answers.
 4. Content rating questionnaire (IARC): Educational, no violence.
 5. Add this Privacy Policy URL after you publish the file:
    `https://vandanabholay2.github.io/happy-kids-learning-world/privacy-policy.html`
 6. Enable GitHub Pages on the repo (Settings > Pages > Deploy from main, root folder) so that link works.
+7. Complete Families ads questions. Use only Families self-certified ad SDKs. This app uses Google Mobile Ads with child-directed, non-personalized requests.
+8. Follow `ADS_COMPLIANCE.md` before a production release. The app is not automatically compliant.
 
 ## Store graphics
 
@@ -85,14 +87,18 @@ Because this is a children's app:
 
 ## Before you submit
 
-- Turn off ads (already none).
+- Keep `TEST_AD_MODE: true` in `happy-kids-learning-world/ads-config.js` until real AdMob IDs are in place.
+- Do not use live production ad units while testing.
+- Confirm ads never appear during a question or next to answer buttons.
+- Confirm Stop / Exit never shows an interstitial.
+- Confirm Premium hides all ads.
+- Confirm free games still work in airplane mode.
 - No social login (already none).
 - Test on a real phone with Android Studio Run.
 - Confirm Sound, Exit, and all 7 games work.
-- Confirm the app works with airplane mode on.
-- Confirm free games work on mobile data with a weak signal.
 - Confirm Premium cannot be bought from a child screen.
 - Confirm Restore Purchases is only in the Parent Area / Premium screen.
+- Complete the manual checklist in `ADS_COMPLIANCE.md`.
 
 Google reviews kids apps carefully. If they ask for changes, fix and upload a new bundle.
 

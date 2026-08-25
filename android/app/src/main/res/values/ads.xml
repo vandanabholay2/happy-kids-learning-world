@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Google sample AdMob App ID for development/test ads.
+      Before a Play Store release, replace this with your real AdMob App ID
+      from https://apps.admob.com and set HappyKidsAdConfig.TEST_AD_MODE to false.
+    -->
+    <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+</resources>
