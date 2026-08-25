@@ -1,8 +1,6 @@
 # Happy Kids Learning World
 
-**A VD Studio game**
-
-A cute, colorful educational game for young children. Learn colors, letters, words, numbers, math, memory, and animals — all in the browser.
+A cute, colorful educational game for young children. Learn colors, letters, words, numbers, math, memory, and animals - all in the browser.
 
 ## How to play
 
@@ -21,13 +19,13 @@ No install, no login, no internet required after the files are on your computer.
 
 ## What's inside
 
-- Balloon Pop — colors
-- ABC Adventure — A to Z
-- Word Maker — spelling and word building
-- Number Fun — 1 to 100
-- Little Math — add, subtract, and more
-- Memory Fun — matching pairs
-- Animal Fun — animals and sounds
+- Balloon Pop - colors
+- ABC Adventure - A to Z
+- Word Maker - spelling and word building
+- Number Fun - 1 to 100
+- Little Math - add, subtract, and more
+- Memory Fun - matching pairs
+- Animal Fun - animals and sounds
 - Stars, badges, daily surprise, progress, learning map, and unlockable themes
 
 Sound is optional. Tap **Sound ON / Sound OFF**. Nothing plays until a child taps the screen.
@@ -35,5 +33,17 @@ Sound is optional. Tap **Sound ON / Sound OFF**. Nothing plays until a child tap
 ## Notes
 
 - Progress is saved only on this device (browser storage).
-- There are no ads, purchases, or accounts.
-- Animal and UI sounds are generated in the browser. You can later drop files into `assets/sounds/` if you want.
+- Browser play has no ads. The Android app may show child-directed ads on the home screen for the free version; Premium removes them.
+- Optional Happy Kids Premium is sold only in the Android app through Google Play Billing, behind the Parent Area.
+- Animal sounds use files in `assets/sounds/` when present.
+
+## Google Play Billing
+
+The Android wrapper uses the official Google Play Billing Library. Premium is a one-time product:
+
+**Product ID:** `happy_kids_premium`
+
+Change that ID only in `premium-config.js`.
+
+Play Console steps, testing, and release builds are documented in the project file `PLAY_STORE.md`.
+

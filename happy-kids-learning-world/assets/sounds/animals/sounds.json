@@ -1,0 +1,139 @@
+{
+  "animals": [
+    {
+      "animal": "dog",
+      "file": "assets/sounds/animals/dog.mp3",
+      "source": "BigSoundBank - Barking Dogs #288, DenisChardonnet",
+      "sourceUrl": "https://bigsoundbank.com/barking-dogs-s0288.html",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Attribution not required."
+    },
+    {
+      "animal": "cat",
+      "file": "assets/sounds/animals/cat.mp3",
+      "source": "BigSoundBank - Little meow of a cat #10 (#1480), Joseph SARDIN",
+      "sourceUrl": "https://bigsoundbank.com/little-meow-of-a-cat-10-s1480.html",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Attribution not required."
+    },
+    {
+      "animal": "cow",
+      "file": "assets/sounds/animals/cow.mp3",
+      "source": "BigSoundBank - Cow moos #3 (#2383), Joseph SARDIN",
+      "sourceUrl": "https://bigsoundbank.com/cow-moos-3-s2383.html",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Attribution not required."
+    },
+    {
+      "animal": "lion",
+      "file": "assets/sounds/animals/lion.mp3",
+      "source": "Wikimedia Commons - Lion raring-sound1TamilNadu178, Info-farmer",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg",
+      "license": "Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Public domain. Attribution not required."
+    },
+    {
+      "animal": "elephant",
+      "file": "assets/sounds/animals/elephant.mp3",
+      "source": "Wikimedia Commons - Elephant voice - trumpeting, Info-farmer",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Attribution not required."
+    },
+    {
+      "animal": "horse",
+      "file": "assets/sounds/animals/horse.mp3",
+      "source": "BigSoundBank - Neighing of a horse (#460), Joseph SARDIN",
+      "sourceUrl": "https://bigsoundbank.com/neighing-of-a-horse-s0460.html",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Attribution not required."
+    },
+    {
+      "animal": "monkey",
+      "file": "assets/sounds/animals/monkey.mp3",
+      "source": "Wikimedia Commons / British Library - Vervet Monkey, recorded by Roland McVicker",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vervet_Monkey_(Chlorocebus_pygerythrus)_(W_CERCOPITHECUS_AETHIOPS_R2_C2).ogg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Vervet Monkey recording by Roland McVicker, British Library, CC BY 4.0."
+    },
+    {
+      "animal": "duck",
+      "file": "assets/sounds/animals/duck.mp3",
+      "source": "BigSoundBank - Ducks (#276), DenisChardonnet",
+      "sourceUrl": "https://bigsoundbank.com/ducks-s0276.html",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Attribution not required."
+    },
+    {
+      "animal": "chicken",
+      "file": "assets/sounds/animals/chicken.mp3",
+      "source": "BigSoundBank - Hen lays #2 (#976), Joseph SARDIN",
+      "sourceUrl": "https://bigsoundbank.com/hen-lays-2-s0976.html",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Attribution not required."
+    },
+    {
+      "animal": "sheep",
+      "file": "assets/sounds/animals/sheep.mp3",
+      "source": "Wikimedia Commons / PDSounds - Sheep bleating, earthcalling",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sheep_bleating.ogg",
+      "license": "Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Public domain. Attribution not required."
+    },
+    {
+      "animal": "goat",
+      "file": "assets/sounds/animals/goat.mp3",
+      "source": "Wikimedia Commons / PDSounds - Herd of goats bleating, stephan",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Herd_of_goats_bleating.ogg",
+      "license": "Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Public domain. Attribution not required."
+    },
+    {
+      "animal": "frog",
+      "file": "assets/sounds/animals/frog.mp3",
+      "source": "BigSoundBank - One frog (#819), Joseph SARDIN",
+      "sourceUrl": "https://bigsoundbank.com/one-frog-s0819.html",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Attribution not required."
+    },
+    {
+      "animal": "bird",
+      "file": "assets/sounds/animals/bird.mp3",
+      "source": "Wikimedia Commons - Goldfinch, U.S. Fish and Wildlife Service",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Goldfinch.ogg",
+      "license": "Public Domain (U.S. government work)",
+      "licenseUrl": "https://www.fws.gov/",
+      "attribution": "Public domain (U.S. Fish and Wildlife Service). Attribution not required."
+    },
+    {
+      "animal": "tiger",
+      "file": "assets/sounds/animals/tiger.mp3",
+      "source": "Wikimedia Commons / Freesound - 439280 schots angry-tiger, schots",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:439280_schots_angry-tiger.wav",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Attribution not required."
+    },
+    {
+      "animal": "wolf",
+      "file": "assets/sounds/animals/wolf.mp3",
+      "source": "Wikimedia Commons - Wolf howls, U.S. Fish and Wildlife Service",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg",
+      "license": "Public Domain (U.S. government work)",
+      "licenseUrl": "https://www.fws.gov/",
+      "attribution": "Public domain (U.S. Fish and Wildlife Service). Attribution not required."
+    }
+  ]
+}

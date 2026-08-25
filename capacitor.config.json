@@ -1,0 +1,9 @@
+{
+  "appId": "com.vdstudio.happykidslearningworld",
+  "appName": "Happy Kids Learning World",
+  "webDir": "happy-kids-learning-world",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#c4ebff"
+  }
+}

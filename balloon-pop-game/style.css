@@ -1,4 +1,4 @@
-/* Balloon Pop Learning Game — polished child-friendly visuals */
+/* Balloon Pop Learning Game - polished child-friendly visuals */
 
 :root {
   --sky-top: #6ec6ff;
@@ -285,12 +285,6 @@ main {
   margin: 12px 0 8px;
   font-size: clamp(1.2rem, 3vw, 1.6rem);
   color: var(--blue);
-  font-weight: 800;
-}
-
-.studio-credit {
-  margin: 0 0 12px;
-  color: #d81b60;
   font-weight: 800;
 }
 
